@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "13fc7729b09b3157e9c54cc3e934f3ab0f1b82738e2667596b8b64b41c9c0fc0",
-      "source": {
-        "revision": "944f01db1de8cb79cab2173dc7fa02f632fb52b7",
-        "path": "README.md",
-        "sha256": "f29f8ac5572bfed30ce48e5155ce3c6ef4ca72f4356a45f2e5fae8b6f4685122",
-        "authors": [
-          "Toshihiro Shirakawa",
-          "Sora Kase",
-          "Ryuhei Uehara"
-        ],
-        "locator": "Problem 37, Partial and Related Results, all three counts through 72",
-        "prior_credit": "Shirakawa, Kase and Uehara extend all three counts through order 72. The combined list incorporates earlier OEIS entries and the correction by Barequet and Ben-Shachar."
-      },
       "reading": {
         "en": {
           "statement": "Prove that $((t(n),c(n),f(n)))_{1\\le n\\le72}$ equals the full list published37. For example, row 12 is $(505861,126759,63600)$ and row 67 uses the corrected fixed count $288146737936083547752609866746184117544$.",
@@ -37,7 +23,45 @@
           "title": "至 72 阶的固定、单面和自由多格骨牌数",
           "value": "逐行列明全部整数，消除方向约定的歧义。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The singleton gives one in each column. Row 72 is included at zero-based index 71.",
+        "correspondence": {
+          "conclusion": "Prove that $((t(n),c(n),f(n)))_{1\\le n\\le72}$ equals the full list published37. For example, row 12 is $(505861,126759,63600)$ and row 67 uses the corrected fixed count $288146737936083547752609866746184117544$.",
+          "correspondence": "Table 3 gives free and one-sided counts for 60 through 72 in that order and fixed counts for 71 and 72 separately. Put each number into its named column, using the corrected OEIS fixed column through 70. The goal compares the whole list with enumeration.",
+          "definitions": "Each step extends by one neighboring square and subtracts both coordinate minima. Parent-first growth along a spanning tree reaches every shape. The rotation and reflection images are sets of normalized representatives.",
+          "hypotheses": "Use $n=k+1$ distinct unit square cells of the integer lattice, connected across full edges. Holes are allowed. Count up to translation, up to translation and rotation, or up to all lattice isometries, respectively. Write $t(n),c(n),f(n)$ for these fixed, one-sided and free counts. The 72 triples in the Lean list published37 are in increasing order of $n$ starting at one, in column order fixed, one-sided, free.",
+          "reviewer": "site-review-O_CElIAjPNGYrrC-XK90E-Abn5xaasIhu29JtnozJBY",
+          "scope": "The cited calculation supplies the reported values. A proof must justify all entries, including those too large for direct expansion. Checking symmetry arithmetic alone does not establish those counts.",
+          "source_statement": "Prove that $((t(n),c(n),f(n)))_{1\\le n\\le72}$ equals the full list published37. For example, row 12 is $(505861,126759,63600)$ and row 67 uses the corrected fixed count $288146737936083547752609866746184117544$."
+        },
+        "dependencies": "Finite set extension and normalization, rotation orbits, natural number triples and list equality.",
+        "domains": "Orders one through seventy-two inclusive, natural numbers in all three columns.",
+        "evidence": {
+          "audit_sha256": "75011a4598142a558fd04ba3f227844db0b1ede220cbc6de7a41d2cacc721dc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be2117e20d53e79c170f8e49700bcd39b6efedec30a4ce0ff4c51ef6dacaccca"
+        },
+        "nonvacuity": "A straight strip exists at every order. Row four distinguishes all three counts with 19, 7 and 5.",
+        "preparer": "site-publication-944f01db1de8cb79cab2173dc7fa02f632fb52b7",
+        "reviewer": "site-review-O_CElIAjPNGYrrC-XK90E-Abn5xaasIhu29JtnozJBY",
+        "source_sha256": "f29f8ac5572bfed30ce48e5155ce3c6ef4ca72f4356a45f2e5fae8b6f4685122",
+        "target_digest": "13fc7729b09b3157e9c54cc3e934f3ab0f1b82738e2667596b8b64b41c9c0fc0"
+      },
+      "source": {
+        "authors": [
+          "Toshihiro Shirakawa",
+          "Sora Kase",
+          "Ryuhei Uehara"
+        ],
+        "locator": "Problem 37, Partial and Related Results, all three counts through 72",
+        "path": "README.md",
+        "prior_credit": "Shirakawa, Kase and Uehara extend all three counts through order 72. The combined list incorporates earlier OEIS entries and the correction by Barequet and Ben-Shachar.",
+        "revision": "944f01db1de8cb79cab2173dc7fa02f632fb52b7",
+        "sha256": "f29f8ac5572bfed30ce48e5155ce3c6ef4ca72f4356a45f2e5fae8b6f4685122"
+      },
+      "state": "ready",
+      "target_digest": "13fc7729b09b3157e9c54cc3e934f3ab0f1b82738e2667596b8b64b41c9c0fc0"
     }
   }
 }
