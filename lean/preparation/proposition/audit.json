@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first discrepancy in the uncorrected reference at order 67 is avoided.",
+      "clause": "fixed",
+      "conclusion": "It must agree with the fixed table including the last two new counts.",
+      "definitions": "The first coordinate counts normalized shapes before applying rotations.",
+      "dependencies": "A001168 through seventy and Table three for the two later terms fix this column.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "The first row consists of three ones. At order two the first coordinate is two while the two symmetry counts are one.",
+      "quantifiers": "An equality of two closed lists covers each position in sequence and enforces the full length.",
+      "scope_and_credit": "The computation paper confirms agreement with earlier tables on page eight and gives the new counts on page ten. I checked the listed sequence files and corrigendum as well. The written role refers to this computational result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order twelve I get 126759 for the middle entry.",
+      "clause": "onesided",
+      "conclusion": "This coordinate is the one-sided column throughout the ordered list.",
+      "definitions": "The second coordinate counts distinct sets of normalized rotations.",
+      "dependencies": "A000988 and the right column of the two symmetry counts give this sequence.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "The first row consists of three ones. At order two the first coordinate is two while the two symmetry counts are one.",
+      "quantifiers": "An equality of two closed lists covers each position in sequence and enforces the full length.",
+      "scope_and_credit": "The computation paper confirms agreement with earlier tables on page eight and gives the new counts on page ten. I checked the listed sequence files and corrigendum as well. The written role refers to this computational result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order twelve the final coordinate is 63600.",
+      "clause": "free",
+      "conclusion": "It must agree with the free count in every triple.",
+      "definitions": "The third coordinate allows reflection before the quarter turns.",
+      "dependencies": "A000105 and the left column of the two symmetry counts supply these numbers.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "The first row consists of three ones. At order two the first coordinate is two while the two symmetry counts are one.",
+      "quantifiers": "An equality of two closed lists covers each position in sequence and enforces the full length.",
+      "scope_and_credit": "The computation paper confirms agreement with earlier tables on page eight and gives the new counts on page ten. I checked the listed sequence files and corrigendum as well. The written role refers to this computational result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order 72 is index 71. The next order is outside this claim.",
+      "clause": "range",
+      "conclusion": "Whole-list equality checks all triples and their order.",
+      "definitions": "The range has 72 indices beginning at zero with one cell at index zero.",
+      "dependencies": "The recurrence at step k always produces shapes of order k plus one.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "The first row consists of three ones. At order two the first coordinate is two while the two symmetry counts are one.",
+      "quantifiers": "An equality of two closed lists covers each position in sequence and enforces the full length.",
+      "scope_and_credit": "The computation paper confirms agreement with earlier tables on page eight and gives the new counts on page ten. I checked the listed sequence files and corrigendum as well. The written role refers to this computational result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be2117e20d53e79c170f8e49700bcd39b6efedec30a4ce0ff4c51ef6dacaccca",
+  "repository": "lean4human/L4H-20261217-062448-BBAA-ThreePolyominoCountSequencesThroughOrderSeventyTwo",
+  "reviewer_operation": "site-review-O_CElIAjPNGYrrC-XK90E-Abn5xaasIhu29JtnozJBY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The equality of ordered lists fixes every order from one to seventy-two and every one of three coordinates. The order offset, symmetry action, corrected fixed entry and column order all correspond to the cited computations.",
+  "source_digest": "f29f8ac5572bfed30ce48e5155ce3c6ef4ca72f4356a45f2e5fae8b6f4685122",
+  "target_id": "proposition"
+}
