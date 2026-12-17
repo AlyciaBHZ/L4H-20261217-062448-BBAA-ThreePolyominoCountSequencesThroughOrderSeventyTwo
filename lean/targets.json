@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-062448-BBAA-ThreePolyominoCountSequencesThroughOrderSeventyTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "13fc7729b09b3157e9c54cc3e934f3ab0f1b82738e2667596b8b64b41c9c0fc0",
+      "source": {
+        "revision": "944f01db1de8cb79cab2173dc7fa02f632fb52b7",
+        "path": "README.md",
+        "sha256": "f29f8ac5572bfed30ce48e5155ce3c6ef4ca72f4356a45f2e5fae8b6f4685122",
+        "authors": [
+          "Toshihiro Shirakawa",
+          "Sora Kase",
+          "Ryuhei Uehara"
+        ],
+        "locator": "Problem 37, Partial and Related Results, all three counts through 72",
+        "prior_credit": "Shirakawa, Kase and Uehara extend all three counts through order 72. The combined list incorporates earlier OEIS entries and the correction by Barequet and Ben-Shachar."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that $((t(n),c(n),f(n)))_{1\\le n\\le72}$ equals the full list published37. For example, row 12 is $(505861,126759,63600)$ and row 67 uses the corrected fixed count $288146737936083547752609866746184117544$.",
+          "title": "Fixed, one-sided and free square polyomino counts through order 72",
+          "value": "A single ordered list specifies every integer and removes ambiguity about the orientation convention."
+        },
+        "zh": {
+          "statement": "证明 $1\\le n\\le72$ 的全部三元组 $(t(n),c(n),f(n))$ 依次组成题面所列的 published37。例如第 12 行是 $(505861,126759,63600)$，第 67 行的固定数采用勘误后的 $288146737936083547752609866746184117544$。",
+          "title": "至 72 阶的固定、单面和自由多格骨牌数",
+          "value": "逐行列明全部整数，消除方向约定的歧义。"
+        }
+      }
+    }
+  }
 }
