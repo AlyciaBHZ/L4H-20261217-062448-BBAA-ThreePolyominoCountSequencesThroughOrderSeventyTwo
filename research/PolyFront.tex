@@ -1,0 +1,83 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,hyperref}
+\begin{document}
+\section*{Counting on the last occupied cell}
+For the fixed column in the polyomino problem of Shirakawa, Kase and
+Uehara (\href{https://arxiv.org/abs/2612.10477v1}{arXiv:2612.10477v1},
+section 4.1), the following variant works with any vertex ordering.
+Their RED rule removes redundant processed vertices of one component.
+We also allow distinct components with identical future neighborhoods
+to contribute just one copy of that neighborhood. This requires care
+with the moment at which an object is counted.
+
+A related representation appears in Narek Bojikian and Stefan Kratsch,
+\href{https://arxiv.org/abs/2307.14264v2}{A tight Monte-Carlo algorithm
+for Steiner Tree parameterized by clique-width}, Definition 4.1.
+Their patterns use sets of blocks of labels. Here the block is the
+union of future neighborhoods of the vertices of a component. The
+argument below directly uses the next occupancy decision and the
+choice of the last occupied vertex.
+
+Fix a finite graph and a prefix of its vertex order. Associate to each
+connected component $C$ of the occupied prefix the set $B_C$ of
+unprocessed neighbors of its vertices. Keep the occupied size and any
+required boundary contacts separately. A state is used exclusively
+for continuations with at least one further occupied vertex.
+If some $B_C$ is empty such a continuation cannot be connected.
+
+On an empty decision at vertex $x$, erase $x$ from every set.
+On an occupied decision, all components with $x\in B_C$ merge with
+$x$ and no other components merge. Thus their entries are replaced by
+one set
+\[
+ N_{\rm later}(x)\ \cup\!
+ \bigcup_{x\in B_C}(B_C\setminus\{x\}).
+\]
+This also inserts the new component if no old entry was hit.
+These two statements follow by decomposing paths at visits to $x$.
+Before discarding closed components, count a completion at $x$ precisely
+when $x$ is occupied, it hits every old component, and all required
+contacts are satisfied. All later cells of this completion are empty.
+This counts every nonempty connected selection exactly once at its
+last occupied vertex. A state may still contribute longer selections.
+
+Both updates commute with taking the set of distinct entries. The
+test for an empty entry and the test for hitting every entry are
+invariant under this operation. Induction on a continuation ending
+with an occupied vertex therefore proves the compression claim.
+A naive test of whether the current prefix is connected by counting
+distinct entries would fail. In a $2\times2$ square, process the first
+three cells in row order, occupying only the two off-diagonal cells.
+Both components have just the last cell as their future neighborhood.
+The prefix is disconnected, but choosing the last cell connects it.
+
+\section*{Finite rectangles}
+Every translation class has exactly one representative with both
+coordinate minima zero. For $n$ occupied vertices of width $w$ and
+height $h$, a spanning tree has at least $w-1$ horizontal and $h-1$
+vertical edges. Thus $w+h\le n+1$.
+For orders up to $L$, scan the $w$ by $L+1-w$ rectangle row by row,
+requiring a nonempty first row and contacts with both vertical sides.
+At the last selected vertex its row gives the height. Count only
+$h\ge w$, doubling the contribution if $h>w$ by coordinate interchange.
+This is a bijection between the two rectangular orientations, even
+when shapes have holes. In the square case no quotient by rotations
+is taken. The growth definition of the frozen problem produces
+exactly these normalized connected sets, as proved in
+\href{https://github.com/lean4human/L4H-20261217-062448-BBAA-ThreePolyominoCountSequencesThroughOrderSeventyTwo/issues/2\#issuecomment-7803735583}{ElonSG's exactGrowth}.
+
+The program \texttt{PolyFront.py} represents each neighborhood by a
+bit mask relative to the next vertex. A new vertex can see only the
+next column and the cell one row below. The two contacts are stored
+as two bits. Size polynomials through degree $L$ are packed with base
+$2^{w(L+1-w)+1}$. At each stage each prefix contributes to one state,
+so each coefficient in each state is bounded by the number of all
+subsets of the rectangle, strictly less than the base. Truncating
+after an occupied step drops only orders above $L$. No carries can
+change any retained coefficient. The factor two is applied only after
+unpacking a completed contribution.
+
+The Lean file \texttt{PolySupport.lean} concerns only the abstract
+updates and the last-vertex test. The board traversal, its
+implementation and numerical results are separate from that theorem.
+\end{document}
